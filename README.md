@@ -168,7 +168,7 @@ O teste integrado no computador de desenvolvimento foi aprovado: cadastro inicia
 - [x] Inclusão da personalização no backup e na restauração.
 - [x] Teste integrado no computador de desenvolvimento.
 - [ ] Validação da versão portátil ou do instalador em outro computador.
-- [ ] Executável e instalador para Windows.
+- [x] Executável e instalador para Windows gerados; validação externa pendente.
 
 ## Código-fonte e privacidade
 
