@@ -14,6 +14,12 @@ O projeto parte de situações do dia a dia de trabalho, como lançamentos incor
 
 O projeto é construído por etapas, com apoio de IA para orientação, explicações e revisão do código. Implemento e testo as funcionalidades enquanto estudo Python, SQL, interfaces gráficas e controle de versão.
 
+## Execução e scripts históricos
+
+`interface.py` é a aplicação atual. `menu.py` abre essa interface.
+
+Os scripts independentes antigos foram movidos para `scripts_antigos/`. Eles são mantidos para consulta e estudo, mas não devem ser usados para operar o estoque, pois não incluem todas as regras atuais de custos, auditoria e estornos.
+
 ## Funcionalidades implementadas
 
 - Cadastro de produtos com nome, categoria e tipo de medida.
@@ -28,20 +34,20 @@ O projeto é construído por etapas, com apoio de IA para orientação, explica�
 - Cálculo das saídas pelo custo médio.
 - Valor total do estoque, com indicação de custos ainda não informados.
 - Ajuste do valor atual do estoque com justificativa.
+- Ajuste manual da quantidade física, registrado no histórico como entrada ou saída.
 - Correção do custo de entradas, com recálculo das saídas seguintes.
 - Estorno de entradas e saídas, preservando os registros originais.
 - Bloqueio de estornos que deixariam o saldo histórico negativo.
 - Auditoria de ajustes, correções de custo e estornos.
-- Histórico com quantidade, valor, situação e horário de Brasília.
+- Histórico com quantidade, valor, situação e horário de Brasília, acessível pelo menu Produtos.
 - PDFs opcionais vinculados às entradas e saídas.
 - Consulta e abertura dos anexos pelo histórico.
 - Exportação conjunta dos PDFs.
-- Backup completo em ZIP com banco, anexos e planilha Excel.
-- Restauração do banco e dos anexos a partir do backup.
+- Backup completo em ZIP com banco, anexos, planilha Excel, nome e logo da empresa.
+- Restauração do banco, dos anexos e da personalização a partir do backup.
 - Cópia de recuperação dos dados atuais antes da restauração.
-- Leitura de Excel com prévia dos dados.
-
-A importação do Excel ainda não grava os dados no estoque. Essa etapa está em desenvolvimento.
+- Importação de produtos do Excel com identificação flexível dos cabeçalhos, validação,
+  prévia dos dados e gravação no estoque.
 
 ## Regras do sistema
 
@@ -75,6 +81,7 @@ Os dados deste exemplo são fictícios.
 | SQLite e SQL | Armazenamento e consultas |
 | Decimal | Cálculos monetários |
 | openpyxl | Leitura e geração de Excel |
+| Pillow | Pré-visualização de logos JPG, JPEG e PNG |
 | pathlib, shutil e uuid | Organização dos anexos |
 | JSON | Detalhes dos registros de auditoria |
 | unicodedata | Normalização da pesquisa por nome |
@@ -99,14 +106,14 @@ Os dados deste exemplo são fictícios.
 
 ## Demonstração
 
-Capturas da versão em desenvolvimento, utilizando dados de teste. Algumas imagens representam versões anteriores à atualização mais recente.
+Capturas da versão em desenvolvimento, utilizando dados de teste. As capturas mostram telas do sistema com dados de teste.
 
 ### Tela principal
 
 Cadastro de produtos, consulta das quantidades disponíveis
 e acompanhamento do valor total do estoque.
 
-![Tela principal do controle de estoque](tela-inicial.PNG)
+![Tela principal do controle de estoque](tela-inicial.png)
 
 ### Registro de saída
 
@@ -117,21 +124,17 @@ O sistema verifica o saldo antes de confirmar a retirada.
 
 ### Histórico de movimentações
 
-Consulta das entradas e saídas, com quantidade, valor, motivo,
+Consulta das entradas e saídas, com quantidade, motivo,
 data e acesso aos PDFs anexados.
 
-Permite corrigir custos de entradas e estornar movimentações,
-preservando os registros originais.
+A versão atual também apresenta os valores das movimentações e as opções
+de correção de custo e estorno.
 
-![Histórico de movimentações](historico%20de%20movimenta%C3%A7%C3%B5es.PNG)
+![Histórico de movimentações](historico-movimentacoes.png)
 
-### Auditoria de custos
+Uma captura anterior do histórico também está disponível para comparação visual.
 
-Consulta dos ajustes de valor, correções de custo e estornos,
-com justificativas e valores anteriores e novos.
-
-![Auditoria de custos](auditoria.PNG)
-
+![Consulta do histórico em versão anterior](historico-consulta.png)
 
 ## Validações realizadas
 
@@ -142,23 +145,32 @@ com justificativas e valores anteriores e novos.
 - Estorno com atualização da quantidade e do valor disponível.
 - Pesquisa por nome e filtro por categoria.
 - Geração e restauração de backup.
+- Cadastro de produto com quantidade e custo inicial.
+- Pergunta para anexar PDF após entradas em produtos novos e existentes.
+- Personalização com nome e logo, incluindo restauração pelo backup.
+- Ajuste manual da quantidade física do estoque.
 
 Os testes finais gerais e a validação em outro computador ainda fazem parte
 das próximas etapas.
 
 ## Próximas melhorias
 
-- [ ] Exibição do custo médio na tabela principal.
-- [ ] Importação completa do Excel com coluna de custo.
-- [ ] Identificação da tabela em diferentes linhas e colunas do Excel.
-- [ ] Reconhecimento de cabeçalhos em ordens diferentes.
-- [ ] Validação e prévia antes da confirmação da importação.
-- [ ] Inicialização automática de uma instalação nova.
-- [ ] Organização das pastas de dados para instalação.
-- [ ] Revisão dos scripts antigos para manter as regras consistentes.
-- [ ] Modernização da interface e adaptação a diferentes telas.
-- [ ] Personalização com nome e logo da empresa em JPG, JPEG ou PNG.
-- [ ] Inclusão da personalização no backup e na restauração.
+- [x] Exibição do custo médio na tabela principal.
+- [x] Importação completa do Excel com coluna de custo.
+- [x] Identificação da tabela em diferentes linhas e colunas do Excel.
+- [x] Reconhecimento de cabeçalhos em ordens diferentes.
+- [x] Validação e prévia antes da confirmação da importação.
+- [x] Inicialização automática de uma instalação nova.
+- [x] Organização das pastas de dados para instalação.
+- [x] Revisão dos scripts antigos para manter as regras consistentes.
+- [x] Modernização da interface e adaptação a diferentes telas.
+- [x] Organização das ações nos menus Produtos, Importação e backups e Configurações.
+- [x] Abertura do cadastro de produto em janela própria.
+- [x] Registro da quantidade e do custo da compra inicial no cadastro.
+- [x] Visualização dos PDFs por produto, com data e hora de entrada e anexo.
+- [x] Personalização com nome e logo da empresa em JPG, JPEG ou PNG.
+- [x] Modernização da tela principal no estilo C escolhido.
+- [x] Inclusão da personalização no backup e na restauração.
 - [ ] Testes finais e validação em outro computador.
 - [ ] Executável e instalador para Windows.
 
@@ -177,3 +189,5 @@ A versão atual funciona localmente em um computador e ainda não possui instala
 Estudante de Análise e Desenvolvimento de Sistemas.
 
 [Meu perfil no GitHub](https://github.com/gromjow10)
+
+
