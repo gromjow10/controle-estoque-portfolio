@@ -146,8 +146,7 @@ de correção de custo e estorno.
 - Personalização com nome e logo, incluindo restauração pelo backup.
 - Ajuste manual da quantidade física do estoque.
 
-Os testes finais gerais e a validação em outro computador ainda fazem parte
-das próximas etapas.
+O teste integrado no computador de desenvolvimento foi aprovado: cadastro inicial, entradas com PDF, saídas, conferência do saldo, histórico e backup completo. A validação do pacote em outro computador ainda está pendente.
 
 ## Próximas melhorias
 
@@ -167,7 +166,8 @@ das próximas etapas.
 - [x] Personalização com nome e logo da empresa em JPG, JPEG ou PNG.
 - [x] Modernização da tela principal no estilo C escolhido.
 - [x] Inclusão da personalização no backup e na restauração.
-- [ ] Testes finais e validação em outro computador.
+- [x] Teste integrado no computador de desenvolvimento.
+- [ ] Validação da versão portátil ou do instalador em outro computador.
 - [ ] Executável e instalador para Windows.
 
 ## Código-fonte e privacidade
