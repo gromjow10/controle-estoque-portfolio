@@ -146,7 +146,7 @@ de correção de custo e estorno.
 - Personalização com nome e logo, incluindo restauração pelo backup.
 - Ajuste manual da quantidade física do estoque.
 
-O teste integrado no computador de desenvolvimento foi aprovado: cadastro inicial, entradas com PDF, saídas, conferência do saldo, histórico e backup completo. A validação do pacote em outro computador ainda está pendente.
+O teste integrado no computador de desenvolvimento foi aprovado: cadastro inicial, entradas com PDF, saídas, conferência do saldo, histórico e backup completo. O instalador também foi validado em outro computador: instalou corretamente e iniciou com um banco vazio.
 
 ## Próximas melhorias
 
@@ -167,8 +167,8 @@ O teste integrado no computador de desenvolvimento foi aprovado: cadastro inicia
 - [x] Modernização da tela principal no estilo C escolhido.
 - [x] Inclusão da personalização no backup e na restauração.
 - [x] Teste integrado no computador de desenvolvimento.
-- [ ] Validação da versão portátil ou do instalador em outro computador.
-- [x] Executável e instalador para Windows gerados; validação externa pendente.
+- [x] Validação do instalador em outro computador, com inicialização em banco vazio.
+- [x] Executável e instalador para Windows gerados e instalador validado em outro computador.
 
 ## Código-fonte e privacidade
 
@@ -177,7 +177,7 @@ O código-fonte permanece em um repositório privado.
 
 Bancos de dados, documentos pessoais e backups não são publicados nesta vitrine.
 
-A versão atual funciona localmente em um computador e ainda não possui instalador distribuído.
+O instalador para Windows foi validado em outro computador e inicia com um banco de dados vazio, pronto para o primeiro uso. A distribuição do arquivo Setup.exe ocorre separadamente do repositório.
 
 ## Autor
 
