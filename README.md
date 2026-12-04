@@ -132,10 +132,6 @@ de correção de custo e estorno.
 
 ![Histórico de movimentações](historico-movimentacoes.png)
 
-Uma captura anterior do histórico também está disponível para comparação visual.
-
-![Consulta do histórico em versão anterior](historico-consulta.png)
-
 ## Validações realizadas
 
 - Edição dos produtos e persistência após reabrir o programa.
